@@ -1,5 +1,7 @@
 # 英文原始资料来源
+本文插图截取自以 TCG 文档:
 * TPM Rev 2.0 Part 1 Architecture: [在线浏览英文PDF文档01.38版本](https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-1-Architecture-01.38.pdf), 或[访问TCG官方网站](https://trustedcomputinggroup.org/tpm-library-specification/)查阅其他历史版本.
+
 # 第 7 章 - 第 7.1 节: TPM 2.0 专用字节序定义
 TCG 提出了自己的字节序格式, 该格式与传统的 Internet 网络字节序有所不同:
 收发单字节数据时, 两者是完全相同的; 而收发多字节长整数时, 两者的字节序相反,
@@ -14,26 +16,29 @@ TCG 提出了自己的字节序格式, 该格式与传统的 Internet 网络字�
 
 # 第 18 章: TPM 2.0 串口通讯报文结构
 ## 18.1: 总体介绍
-> Figure 10: 命令桢格式(如图-10)<br />
-![图-10.png](http://upload-images.jianshu.io/upload_images/1458798-0d7e5f2834f2ebbe.png)
-完整的命令帧包括以下5部分, 排列顺序不能颠倒, 第2和第5部分可以为空, 另外命令帧的第3和第4部分总是同时出现.
+
+> ![图-10.png](http://upload-images.jianshu.io/upload_images/1458798-0d7e5f2834f2ebbe.png) <br />
+> 图-10
+
+命令桢格式如图-10: 完整的命令帧包括以下5部分, 排列顺序不能颠倒, 第2和第5部分可以为空, 另外命令帧的第3和第4部分总是同时出现.
 1. Header
 2. Handles
 3. Size of Authorization Area
 4. Authorization Area
 5. Parameters
 
-> Figure 11: 应答桢格式(如图-11)<br />
-![图-11.png](http://upload-images.jianshu.io/upload_images/1458798-cf746ad63695d463.png)
-完整的应答帧包括以下5部分, 排列顺序不能颠倒, 另外应答桢的第3和第5部分两者同时出现或同时为空.
+>![图-11.png](http://upload-images.jianshu.io/upload_images/1458798-cf746ad63695d463.png) <br />
+> 图-11
+
+应答桢格式如图-11: 完整的应答帧包括以下5部分, 排列顺序不能颠倒, 第2和第4部分可以为空, 另外应答桢的第3和第5部分两者总是同时出现或同时为空.
 1. Header
 2. Handles
 3. Total size of Authorization Area and the parameter area before it
 4. Parameters
 5. Authorization Area
 
+> ![表-4.png](http://upload-images.jianshu.io/upload_images/1458798-ed7e86449fce3d8d.png) <br />
 > Table 4: 列出图-10 和图-11 中的不同的分割线样式的具体含义解释
-![表-4.png](http://upload-images.jianshu.io/upload_images/1458798-ed7e86449fce3d8d.png)
 
 分割线样式|含义
 :--:|:--
