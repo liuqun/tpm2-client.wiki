@@ -33,7 +33,7 @@ TCG 提出了自己的字节序格式, 该格式与传统的 Internet 网络字�
 应答桢格式如图-11: 完整的应答帧包括以下5部分, 排列顺序不能颠倒, 第2和第4部分可以为空, 另外应答桢的第3和第5部分两者总是同时出现或同时为空.
 1. Header
 2. Handles
-3. Total size of Authorization Area and the parameter area before it
+3. parameterSize (total size of Authorization Area and the parameter area before it)
 4. Parameters
 5. Authorization Area
 
@@ -48,8 +48,9 @@ TCG 提出了自己的字节序格式, 该格式与传统的 Internet 网络字�
 实线|实线后紧接一个或多个parameter数据块
 
 ## 18.2: 报头格式
-> Figure 12: 通用报头格式
->
-> * tag:2字节, 取值tag=0x8001或tag=0x8002分别标记报文中间是否存在特定字段, 当tag=0x8002表示:命令桢具有authorizationSize字段, 应答桢具有parameterSize字段, 命令或应答桢报文中间的 Authorization Area 区域具有一个或多个 session 数据块
-> * size:整个报文的长度, 包括前面2字节tag和4字节的size本身
-> * code:对应命令桢和应答桢, 该位置分别存放 commandCode 和 responseCode
+Figure 12: 通用报头格式
+* tag:2字节, 取值范围tag=0x8001或0x8002. <br />
+  当 tag=0x8002 时表示命令桢具有 authorizationSize 字段, 响应的应答桢具有 parameterSize 字段, 同时命令(或应答)桢报文中间的 Authorization Area 区域具有一个或多个 session 数据块. <br />
+  当 tag=0x8001 时表示不具有上述资源
+* size:整个报文的长度, 包括前面2字节tag和4字节的size本身
+* code:对应命令桢和应答桢, 该位置分别存放 commandCode 和 responseCode
