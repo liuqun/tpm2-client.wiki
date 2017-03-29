@@ -2,21 +2,23 @@
 * TPM Rev 2.0 Part 1 Architecture: [在线浏览英文PDF文档01.38版本](https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-1-Architecture-01.38.pdf), 或[访问TCG官方网站](https://trustedcomputinggroup.org/tpm-library-specification/)查阅其他历史版本.
 # 第 7 章 - 第 7.1 节: TPM 2.0 专用字节序定义
 TCG 提出了自己的字节序格式, 该格式与传统的 Internet 网络字节序有所不同:
-收发单字节数据时, 两者是完全相同的; 而收发多字节数据时, 两者的字节序相反,
+收发单字节数据时, 两者是完全相同的; 而收发多字节长整数时, 两者的字节序相反,
 * TPM 2.0 专用字节序要求优先传送数据的最高八位(MSO: Most significant octet), 然后依次传送其次字节, 最后传送最低字节.
 * Internet 网络字节序定义是优先传送最低八位, 然后依次传送后续字节, 最后传送最高八位.
 
-例如: 对比两者如何将一个 32 位无符号正数`uint32_t length = 0x0000000A;`转换为 4 字节数据包`uint8_t packet[4]`:
-* 按照 TPM 2.0 专用字节序, 传送的报文为`uint8_t packet[4] = {0x00, 0x00, 0x00, 0x0a}`
-* 按照 Internet 网络字节序, 传送的报文为`uint8_t packet[4] = {0x0a, 0x00, 0x00, 0x00}`
+例如: 如何将一个 32 位无符号正数`uint32_t length=255;`转换为 4 字节数据包`uint8_t packet[4];`
+* 按照 TPM 2.0 专用字节序, 传送的报文为`uint8_t packet[4] = {0x00, 0x00, 0x00, 0xFF}`
+* 按照 Internet 网络字节序, 传送的报文为`uint8_t packet[4] = {0xFF, 0x00, 0x00, 0x00}`
 
-另外, 按照 TPM 2.0 专用字节序传送明文字符串时, 字符串保持原样不变, 与 Internet 网络字节序的习惯一致. 按照 TPM 2.0 专用字节序传送多字节密文数据时, 发送和接收的字符串也保持原字节序不变.
+另外, 按照 TPM 2.0 专用字节序传送明文字符串时, 字符串保持原样不变, 与 Internet 网络字节序的习惯一致. 传送多字节密文数据时, 发送和接收的字符串也保持原字节序不变. 按照 TPM 2.0 专用字节序进行数据传输时, 需要小心区分哪些数据是多字节的字符串, 哪些数据是多字节的长整数.
 
 # 第 18 章: TPM 2.0 串口通讯报文结构
 ## 18.1 节: 总体介绍
-* Figure 10: 命令桢格式(如图-10)
+* Figure 10: 命令桢格式(如图-10)<br />
+![图-10.png](http://upload-images.jianshu.io/upload_images/1458798-0d7e5f2834f2ebbe.png)
 
-* Figure 11: 应答桢格式(如图-11)
+* Figure 11: 应答桢格式(如图-11)<br />
+![图-11.png](http://upload-images.jianshu.io/upload_images/1458798-cf746ad63695d463.png)
 
 * Table 4: 列出图-10 和图-11 中的不同的分割线样式的具体含义解释
 
@@ -26,6 +28,8 @@ TCG 提出了自己的字节序格式, 该格式与传统的 Internet 网络字�
 粗点划线|在命令帧中, 粗点划线后要接一个4字节整数; 在应答桢中, 粗点划线后紧接一个4字节整数. 只有以tag=0x8082开头的命令或应答帧具有该4字节整数字段
 看不清的粗花纹线|看不清的粗花纹线后紧接一个或多个session数据块. 只有以tag=0x8082开头的命令或应答帧具有该字段
 实线|实线后紧接一个或多个parameter数据块
+
+![表-4.png](http://upload-images.jianshu.io/upload_images/1458798-ed7e86449fce3d8d.png)
 
 ## 18.2 节: 报头格式
 * Figure 12: 通用报头格式
