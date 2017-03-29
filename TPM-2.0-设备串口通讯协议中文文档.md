@@ -1,5 +1,5 @@
 # 英文原始资料来源
-本文插图截取自以 TCG 文档:
+本文插图截取自以下 TCG 文档:
 * TPM Rev 2.0 Part 1 Architecture: [在线浏览英文PDF文档01.38版本](https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-1-Architecture-01.38.pdf), 或[访问TCG官方网站](https://trustedcomputinggroup.org/tpm-library-specification/)查阅其他历史版本.
 
 # 第 7 章 - 第 7.1 节: 字节序定义
@@ -105,3 +105,4 @@ Figure 12: 通用报头格式
 
 TPM 设备收到命令帧后, 依据每个对象各自的读写访问授权配置信息从命令帧的授权区域中读取对应的数据块.
 * 备注: 开发人员如果自己手写命令帧进行调试, 授权区域中的每个数据块都对应一个 TPMS_AUTH_COMMAND 结构体
+![图-13.png](http://upload-images.jianshu.io/upload_images/1458798-26f526cf8e606dd7.png)
