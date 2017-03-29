@@ -51,23 +51,32 @@ TPM 与 RFC 4034 之间唯一的区别是两者描述第 0 位数据时的观察
 看不清的粗花纹线|看不清的粗花纹线后紧接具有一个或多个session数据块的Authorization Area区域. 只有以tag=0x8002开头的命令或应答帧具有该字段
 实线|实线后紧接一个或多个parameter数据块
 
-## 18.2: 报头格式
+## 18.2: Header
+
+报头格式
+
 Figure 12: 通用报头格式
-* tag:2字节, 取值范围tag=0x8001或0x8002. <br />
+* tag:2字节, 取值范围tag=0x8001或0x8002. 具体含义: <br />
   当 tag=0x8002 时表示命令桢具有 authorizationSize 字段, 与该命令桢对应的应答桢则具有 parameterSize 字段, 同时命令(或应答)桢报文的 Authorization Area 区域具有一个或多个 session 数据块. <br />
   当 tag=0x8001 时表示不具有上述字段
 * size:整个报文的长度, 包括前面2字节tag字段和4字节的size字段本身
 * code:对应命令桢和应答桢分别存放 4 字节的 commandCode 或 4 字节的 responseCode
 
-## 18.3: Handle 句柄编号字段
+## 18.3: Handles
+
+句柄编号字段
+
 不同命令帧中的该字段可以包含 0 个至 3 个句柄编号, 大部分命令至携带一个 handle.
 命令桢中携带不同数量对象句柄的例子:
 * TPM2_Statup 命令不携带对象句柄
-* TPM2_ChangeAuth 命令携带 2 个对象句柄, 一个指示被操作的对象(总是排在前面), 另一个指示 parent
+* TPM2_ChangeAuth 命令携带 2 个对象句柄, 一个指示被操作的对象(总是排在前面), 另一个指示 parent 对象
 
 而对于应答桢, 只有当报头中 responseCode 字段等于 TPM_RC_SUCCESS 时才可能携带若干个对象句柄.
 
-## 18.4: Parameters 字段格式
+
+## 18.4: Parameters
+
+参数字段
 
 不同命令桢中携带不同数量和类型 parameters 的一个例子:
 * TPM2_Clear 命令的 parameters 字段为空(不需要参数)
@@ -78,3 +87,20 @@ Figure 12: 通用报头格式
 不同 TPM 命令参数的具体结构在 TPM 2.0 随附的 C 源码中均有相应的结构体定义, 定义这些结构体时均以前缀`TPM2B_`命名, 例如`TPM2B_DIGEST`, `TPM2B_AUTH`等, 详情可查阅 TPM 2.0 Part 2 structures.
 
 
+## 18.5: authorizationSize and parameterSize
+
+* 当命令桢报头中 tag=0x8002 时, 该命令桢具有 authorizationSize 字段 <br />
+  最小值=9, 而且不包括该字段本身所占的 4 字节长度 <br />
+  最大值取决于 TPM 模块所支持的任何哈希算法所生成的摘要(digest)数据的最大字节数, 稍后 18.6 节中有详细描述
+* 当应答桢报头中 tag=0x8002 时, 该应答桢具有 parameterSize 字段 <br />
+  最小值=0
+* 计算 cpHash 和 rpHash 时均不包括本字段的4字节数据
+
+## 18.6: Authorization Area
+
+授权区域
+
+* 当命令桢报头中 tag=0x8002 时, 授权区域中至少含有一个数据块, 最多不超过三个数据块
+* 当命令桢报头中 tag=0x8001 时, 授权区域中必须为空
+
+TPM 设备会先核对 18.3 节
