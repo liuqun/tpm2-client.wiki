@@ -2,15 +2,15 @@
 本文插图截取自以 TCG 文档:
 * TPM Rev 2.0 Part 1 Architecture: [在线浏览英文PDF文档01.38版本](https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-1-Architecture-01.38.pdf), 或[访问TCG官方网站](https://trustedcomputinggroup.org/tpm-library-specification/)查阅其他历史版本.
 
-# 第 7 章 - 第 7.1 节: TPM 2.0 专用字节序定义
-TCG 提出了自己的字节序格式, 该格式与传统的 Internet 网络字节序有所不同:
+# 第 7 章 - 第 7.1 节: 字节序定义
+TCG 定义的数据高低位传输格式与传统的 Internet 网络字节序大致相同:
 收发单字节数据时, 两者是完全相同的; 而收发多字节长整数时, 两者的字节序相反,
 * TPM 2.0 专用字节序要求优先传送数据的最高八位(MSO: Most significant octet), 然后依次传送其次字节, 最后传送最低字节.
 * Internet 网络字节序定义是优先传送最低八位, 然后依次传送后续字节, 最后传送最高八位.
 
-例如: 编写桌面应用(X86平台)时, 如何将内存中一个 32 位无符号正数`uint32_t length=15;`转换为 4 字节数据包`uint8_t packet[4];`
-* 按照 TPM 2.0 专用字节序, 传送的报文为`uint8_t packet[4] = {0x00, 0x00, 0x00, 0x0F}`
-* 按照 Internet 网络字节序, 传送的报文为`uint8_t packet[4] = {0x0F, 0x00, 0x00, 0x00}`
+桌面应用(X86平台)进行字节序转换的例子:
+* 内存中一个 32 位无符号整数`uint32_t length=15;`转换为 4 字节数据包`uint8_t packet[4];`, 按照字节序约定, 传送的报文为`uint8_t packet[4] = {0x00, 0x00, 0x00, 0x0F}`, 等价于`htonl()`函数
+* 内存中一个 16 位无符号整数`uint16_t tag=0x8002;`按照字节序约定, 转换为 2 字节数据包的结果为`uint8_t packet[2] = {0x80, 0x02}`, 等价于`htons()`函数
 
 另外, 按照 TPM 2.0 专用字节序传送明文字符串时, 字符串保持原样不变, 与 Internet 网络字节序的习惯一致. 传送多字节密文数据时, 发送和接收的字符串也保持原字节序不变. 按照 TPM 2.0 专用字节序进行数据传输时, 需要小心区分哪些数据是多字节的字符串, 哪些数据是多字节的长整数.
 
