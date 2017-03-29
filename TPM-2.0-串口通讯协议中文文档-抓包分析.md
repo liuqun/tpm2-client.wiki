@@ -14,27 +14,24 @@ TCG 提出了自己的字节序格式, 该格式与传统的 Internet 网络字�
 
 # 第 18 章: TPM 2.0 串口通讯报文结构
 ## 18.1 节: 总体介绍
-* Figure 10: 命令桢格式(如图-10)<br />
+> Figure 10: 命令桢格式(如图-10)<br />
 ![图-10.png](http://upload-images.jianshu.io/upload_images/1458798-0d7e5f2834f2ebbe.png)
 
-* Figure 11: 应答桢格式(如图-11)<br />
+> Figure 11: 应答桢格式(如图-11)<br />
 ![图-11.png](http://upload-images.jianshu.io/upload_images/1458798-cf746ad63695d463.png)
 
-* Table 4: 列出图-10 和图-11 中的不同的分割线样式的具体含义解释
+> Table 4: 列出图-10 和图-11 中的不同的分割线样式的具体含义解释
+![表-4.png](http://upload-images.jianshu.io/upload_images/1458798-ed7e86449fce3d8d.png)
 
 分割线样式|含义
 :--:|:--
 粗花纹线|粗花纹线后紧接一个或多个handle句柄编号
-粗点划线|在命令帧中, 粗点划线后要接一个4字节整数; 在应答桢中, 粗点划线后紧接一个4字节整数. 只有以tag=0x8082开头的命令或应答帧具有该4字节整数字段
+粗点划线|在命令帧中, 粗点划线后要接一个4字节整数 authorizationSize; 在应答桢中, 粗点划线后紧接一个4字节整数 parameterSize. 只有以tag=0x8082开头的命令或应答帧具有该4字节整数字段
 看不清的粗花纹线|看不清的粗花纹线后紧接一个或多个session数据块. 只有以tag=0x8082开头的命令或应答帧具有该字段
 实线|实线后紧接一个或多个parameter数据块
 
-![表-4.png](http://upload-images.jianshu.io/upload_images/1458798-ed7e86449fce3d8d.png)
-
 ## 18.2 节: 报头格式
-* Figure 12: 通用报头格式
-```
-tag:
-size:
-code:
-```
+> Figure 12: 通用报头格式
+tag:2字节, 取值tag=0x8001或tag=0x8002分别标记报文中间是否存在特定字段, 当tag=0x8082表示具有该字段
+size:整个报文的长度, 包括前面2字节tag和4字节的size本身
+code:对应命令桢和应答桢, 该位置分别存放 commandCode 和 responseCode
