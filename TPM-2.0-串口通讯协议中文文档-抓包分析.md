@@ -16,16 +16,28 @@ TCG 提出了自己的字节序格式, 该格式与传统的 Internet 网络字�
 ## 18.1: 总体介绍
 > Figure 10: 命令桢格式(如图-10)<br />
 ![图-10.png](http://upload-images.jianshu.io/upload_images/1458798-0d7e5f2834f2ebbe.png)
+完整的命令帧包括以下5部分, 排列顺序不能颠倒, 第2和第5部分可以为空, 另外命令帧的第3和第4部分总是同时出现.
+1. Header
+2. Handles
+3. Size of Authorization Area
+4. Authorization Area
+5. Parameters
 
 > Figure 11: 应答桢格式(如图-11)<br />
 ![图-11.png](http://upload-images.jianshu.io/upload_images/1458798-cf746ad63695d463.png)
+完整的应答帧包括以下5部分, 排列顺序不能颠倒, 另外应答桢的第3和第5部分两者同时出现或同时为空.
+1. Header
+2. Handles
+3. Total size of Authorization Area and the parameter area before it
+4. Parameters
+5. Authorization Area
 
 > Table 4: 列出图-10 和图-11 中的不同的分割线样式的具体含义解释
 ![表-4.png](http://upload-images.jianshu.io/upload_images/1458798-ed7e86449fce3d8d.png)
 
 分割线样式|含义
 :--:|:--
-粗花纹线|粗花纹线后紧接一个或多个handle句柄编号
+粗花纹线|粗花纹线后紧接0至3个handle句柄编号
 粗点划线|在命令帧中, 粗点划线后要接一个4字节整数 authorizationSize; 在应答桢中, 粗点划线后紧接一个4字节整数 parameterSize. 只有以tag=0x8002开头的命令或应答帧具有该4字节整数字段
 看不清的粗花纹线|看不清的粗花纹线后紧接具有一个或多个session数据块的Authorization Area区域. 只有以tag=0x8002开头的命令或应答帧具有该字段
 实线|实线后紧接一个或多个parameter数据块
