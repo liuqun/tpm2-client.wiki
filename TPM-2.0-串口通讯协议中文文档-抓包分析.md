@@ -50,7 +50,26 @@ TCG 提出了自己的字节序格式, 该格式与传统的 Internet 网络字�
 ## 18.2: 报头格式
 Figure 12: 通用报头格式
 * tag:2字节, 取值范围tag=0x8001或0x8002. <br />
-  当 tag=0x8002 时表示命令桢具有 authorizationSize 字段, 响应的应答桢具有 parameterSize 字段, 同时命令(或应答)桢报文中间的 Authorization Area 区域具有一个或多个 session 数据块. <br />
-  当 tag=0x8001 时表示不具有上述资源
-* size:整个报文的长度, 包括前面2字节tag和4字节的size本身
-* code:对应命令桢和应答桢, 该位置分别存放 commandCode 和 responseCode
+  当 tag=0x8002 时表示命令桢具有 authorizationSize 字段, 与该命令桢对应的应答桢则具有 parameterSize 字段, 同时命令(或应答)桢报文的 Authorization Area 区域具有一个或多个 session 数据块. <br />
+  当 tag=0x8001 时表示不具有上述字段
+* size:整个报文的长度, 包括前面2字节tag字段和4字节的size字段本身
+* code:对应命令桢和应答桢分别存放 4 字节的 commandCode 或 4 字节的 responseCode
+
+## 18.3: Handle 句柄编号字段
+不同命令帧中的该字段可以包含 0 个至 3 个句柄编号, 大部分命令至携带一个 handle.
+命令桢中携带不同数量对象句柄的例子:
+* TPM2_Statup 命令不携带对象句柄
+* TPM2_ChangeAuth 命令携带 2 个对象句柄, 一个指示被操作的对象(总是排在前面), 另一个指示 parent
+
+而对于应答桢, 只有当报头中 responseCode 字段等于 TPM_RC_SUCCESS 时才可能携带若干个对象句柄.
+
+## 18.4: Parameters 字段格式
+
+不同命令桢中携带不同数量和类型 parameters 的一个例子:
+* TPM2_Clear 命令的 parameters 字段为空(不需要参数)
+
+因为 TPM 2.0 规范第21章(串口交互会话加密)中规定, 命令桢只加密第一个命令参数, 不加密其余参数, 所以, 如果遇到有两个以上的命令参数都需要加密传输的情况, 解决方法是定义一个容器参数, 将所有需要加密传输的参数都打包存放到这个容器之中. 例子:
+* TPM2_CreatePrimary 命令参数 TPM2B_SENSITIVE_CREATE 就是这样一个容器结构体, 其内部含有 TPM2B_AUTH 和 TPM2B_SENSITIVE_DATA 两个子结构体, 因为 TPM2B_AUTH 和 TPM2B_SENSITIVE_DATA 同时都需要加密传输, 所以为 TPM_CreatePrimary 命令定义了前面提到的专用容器参数.
+
+不同 TPM 命令参数的具体结构在 TPM 2.0 随附的 C 源码中均有相应的结构体定义, 定义这些结构体时均以前缀`TPM2B_`命名, 例如`TPM2B_DIGEST`, 详情需查阅 Part 2 文档.
+
