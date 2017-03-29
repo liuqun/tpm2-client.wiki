@@ -104,5 +104,12 @@ Figure 12: 通用报头格式
 * 当命令桢报头中 tag=0x8001 时, 授权区域中必定为空
 
 TPM 设备收到命令帧后, 依据每个对象各自的读写访问授权配置信息从命令帧的授权区域中读取对应的数据块.
-* 备注: 开发人员如果自己手写命令帧进行调试, 授权区域中的每个数据块都对应一个 TPMS_AUTH_COMMAND 结构体
+### 18.6.2.1
 ![图-13.png](http://upload-images.jianshu.io/upload_images/1458798-26f526cf8e606dd7.png)
+1. 句柄, 4字节
+2. size of nonce, 2字节
+3. nonce, 0至size字节
+4. size of authorization value, 2字节
+5. authorization value, 即 HMAC 字段
+
+* 备注: 对应 TSS 中的 TPMS_AUTH_COMMAND 结构体
