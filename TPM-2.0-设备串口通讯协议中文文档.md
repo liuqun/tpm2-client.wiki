@@ -110,6 +110,6 @@ TPM 设备收到命令帧后, 依据每个对象各自的读写访问授权配�
 2. size of nonce, 2字节
 3. nonce, 0至size字节
 4. size of authorization value, 2字节
-5. authorization value, 即 HMAC 字段
+5. authorization value, 即 HMAC 字段, 实际长度由password字符串长度或由HMAC的摘要长度决定
 
 * 备注: 对应 TSS 中的 TPMS_AUTH_COMMAND 结构体
