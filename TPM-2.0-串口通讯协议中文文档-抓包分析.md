@@ -26,13 +26,13 @@ TCG 提出了自己的字节序格式, 该格式与传统的 Internet 网络字�
 分割线样式|含义
 :--:|:--
 粗花纹线|粗花纹线后紧接一个或多个handle句柄编号
-粗点划线|在命令帧中, 粗点划线后要接一个4字节整数 authorizationSize; 在应答桢中, 粗点划线后紧接一个4字节整数 parameterSize. 只有以tag=0x8082开头的命令或应答帧具有该4字节整数字段
-看不清的粗花纹线|看不清的粗花纹线后紧接一个或多个session数据块. 只有以tag=0x8082开头的命令或应答帧具有该字段
+粗点划线|在命令帧中, 粗点划线后要接一个4字节整数 authorizationSize; 在应答桢中, 粗点划线后紧接一个4字节整数 parameterSize. 只有以tag=0x8002开头的命令或应答帧具有该4字节整数字段
+看不清的粗花纹线|看不清的粗花纹线后紧接具有一个或多个session数据块的Authorization Area区域. 只有以tag=0x8002开头的命令或应答帧具有该字段
 实线|实线后紧接一个或多个parameter数据块
 
 ## 18.2: 报头格式
 > Figure 12: 通用报头格式
 >
-> * tag:2字节, 取值tag=0x8001或tag=0x8002分别标记报文中间是否存在特定字段, 当tag=0x8082表示具有该字段
+> * tag:2字节, 取值tag=0x8001或tag=0x8002分别标记报文中间是否存在特定字段, 当tag=0x8002表示:命令桢具有authorizationSize字段, 应答桢具有parameterSize字段, 命令或应答桢报文中间的 Authorization Area 区域具有一个或多个 session 数据块
 > * size:整个报文的长度, 包括前面2字节tag和4字节的size本身
 > * code:对应命令桢和应答桢, 该位置分别存放 commandCode 和 responseCode
