@@ -27,7 +27,7 @@ TPM 与 RFC 4034 之间唯一的区别是两者描述第 0 位数据时的观察
 1. Header
 2. Handles
 3. Size of Authorization Area
-4. Authorization Area
+4. Authorization Area （参见[18.6节](#186-authorization-area)）
 5. Parameters
 
 ### 应答桢格式
