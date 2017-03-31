@@ -108,13 +108,30 @@ Figure 12: 通用报头格式
 * 当命令桢报头中 tag=0x8001 时, 授权区域中必定为空
 
 TPM 设备收到命令帧后, 依据每个对象各自的读写访问授权配置信息从命令帧的授权区域中读取对应的数据块.
-### 18.6.2.1
+授权区域可以由一至三个数据块组成:
+* 命令帧中的每个数据块的格式如下18.6.2.1小节所示;
+* 应答桢中的每个数据块的格式如下18.6.2.2小节所示;
+
+### 18.6.2.1 Command
 ![图-13.png](http://upload-images.jianshu.io/upload_images/1458798-26f526cf8e606dd7.png)
-1. 句柄, 4字节
-2. size of nonce, 2字节
-3. nonce, 0至size字节
-4. attributes, 固定为1字节, 含有8个标记位代表本次命令所遵从的授权方法
-5. size of authorization value, 2字节
-6. authorization value, 即 HMAC 字段, 实际长度由HMAC的摘要长度决定(或由password字符串长度)
+
+如图-13: 这是命令桢授权区域中每个授权数据块的结构, 其中各字段含义分别为:
+1. 授权会话句柄编号, 4 字节, 指定要执行哪一种授权方式, 选择返回是从 “TPM_RS_PW”、“一个 HMAC 会话对象”或“一个组策略会话对象"三者中任选其一;
+2. Size of nonce, 2 字节;
+3. Nonce, 0 至 size 字节, 该字段用于对抗录音回放攻击;
+4. Attributes, 固定为1字节, 含有8个标记位代表执行本次授权操作的细节选项;
+5. Size of authorization value, 2字节;
+6. Authorization value, 即 HMAC 字段, 实际长度由 HMAC 摘要长度决定. 如果授权方式改为简易的 password 授权, 则该字段传送密码字符串, 字段的长度与密码字符串长度相同;
 
 * 备注: 图-13所示报文结构与 [TPM 2.0 Part 2: Structures](https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-2-Structures-01.38.pdf) 中的 [Table 122: Definition of TPMS_AUTH_COMMAND Structure](https://github.com/01org/TPM2.0-TSS/tree/master/include/sapi/tss2_tpm2_types.h) 结构体完全一致
+
+### 18.6.2.2 Response
+![图-14.png](http://upload-images.jianshu.io/upload_images/1458798-47ae08f9685c2752.png)
+
+如图-14: 这是应答桢授权区域的每个数据块的结构, 其中各字段含义分别为:
+1. Size of nonce, 2 字节;
+2. Nonce, 0 至 size 字节, 该字段用于对抗录音回放攻击;
+3. Attributes, 固定为 1 字节, 含有 8 个标记位;
+5. Size of acknowledgment, 2 字节;
+6. Acknowledgment, 确认实际长度由 HMAC 摘要长度决定. 如果授权方式改为简易的 password 授权, 字段的长度为固定值;
+
