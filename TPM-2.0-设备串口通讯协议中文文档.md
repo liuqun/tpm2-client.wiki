@@ -42,7 +42,7 @@ TPM 与 RFC 4034 之间唯一的区别是两者描述第 0 位数据时的观察
 >![图-11.png](http://upload-images.jianshu.io/upload_images/1458798-cf746ad63695d463.png) <br />
 > 图-11
 
-如图-11: 完整的应答帧包括以下5部分, 第2和第4部分可以为空, 第3和第5部分两者总是同时出现或同时为空. 各部分排列顺序也不能颠倒或交换.
+如图-11: 完整的应答帧包括以下5部分, 第2和第4部分可以为空, 第5部分的字节数需具体计算=responseSize-报头长度-若干个Handles的总长度-4-parameterSize. 各部分排列顺序也不能颠倒或交换.
 1. Header（在[第18章第2小节](#182-header)中介绍）
 2. Handles（在[第18章第3小节](#183-handles)中介绍）
 3. Parameter size（注：在[第18章第5小节](#185-authorizationsize-and-parametersize)中介绍）
@@ -100,7 +100,7 @@ Figure 12: 通用报头格式
 * 当命令桢报头中 tag=0x8002 时, 该命令桢具有 authorizationSize 字段 <br />
   最小值=9, 而且不包括该字段本身所占的 4 字节长度 <br />
   最大值取决于 TPM 模块所支持的任何哈希算法所生成的摘要(digest)数据的最大字节数, 稍后 18.6 节中有详细描述
-* 当应答桢报头中 tag=0x8002 时, 该应答桢具有 parameterSize 字段 <br />
+* 当应答桢报头中 tag=0x8002 时, 该应答桢具有长度为 4 字节的 parameterSize 字段 <br />
   最小值=0
 * 计算 cpHash 和 rpHash 时均不包括本字段的4字节数据
 
