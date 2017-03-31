@@ -37,7 +37,7 @@ TPM 与 RFC 4034 之间唯一的区别是两者描述第 0 位数据时的观察
 如图-11: 完整的应答帧包括以下5部分, 第2和第4部分可以为空, 第3和第5部分两者总是同时出现或同时为空. 各部分排列顺序也不能颠倒或交换.
 1. Header（在[第18章第2小节](#182-header)中介绍）
 2. Handles（在[第18章第3小节](#183-handles)中介绍）
-3. Parameter size
+3. Parameter size（注：在[第18章第5小节](#185-authorizationsize-and-parametersize)中介绍）
 4. Parameters
 5. Authorization area（在[第18章第6小节](#186-authorization-area)中介绍）
 
@@ -46,9 +46,9 @@ TPM 与 RFC 4034 之间唯一的区别是两者描述第 0 位数据时的观察
 
 分割线样式|含义
 :--:|:--
-粗花纹线|粗花纹线后紧接0至3个handle句柄编号
+花纹线|花纹线后紧接0至3个handle句柄编号
 粗点划线|在命令帧中, 粗点划线后要接一个4字节整数 authorizationSize; 在应答桢中, 粗点划线后紧接一个4字节整数 parameterSize. 只有以tag=0x8002开头的命令或应答帧具有该4字节整数字段
-看不清的粗花纹线|看不清的粗花纹线后紧接具有一个或多个session数据块的Authorization Area区域. 只有以tag=0x8002开头的命令或应答帧具有该字段
+颜色极浅的粗花纹线|颜色极浅的粗花纹线（请原谅此处截图不够清晰，原图如此）后紧接具有一个或多个session数据块的Authorization Area区域. 只有以tag=0x8002开头的命令或应答帧具有该字段
 实线|实线后紧接一个或多个parameter数据块
 
 ## 18.2: Header
