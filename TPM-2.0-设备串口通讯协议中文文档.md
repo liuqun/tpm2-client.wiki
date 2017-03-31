@@ -167,3 +167,26 @@ HMAC 授权至多出现一次或不出现.
 组策略授权至多出现一次或不出现.
 
 ### 18.6.3 Session Attributes
+该字段长度为 1 字节, 包含 6 个标记位和 2 个保留位, 对应 [TPM 2.0 Part 2: Structures][tpm2part2structures] 中定义的 __Table 32: Definition of UINT8 TPMA_SESSION Bits__
+
+掩码|用途
+-|-
+0x01|continueSession位, 标记当前命令执行完毕后是否保留会话. 特例: 当命令帧只启用密码授权而非HMAC会话或组策略会话授权时该标记位没有任何意义并将在应答桢中标记为1
+0x02|auditExclusive位与audit位同时起作用, 首先 check if the session is exclusive or not, 然后决定是否执行该命令帧
+0x04|auditReset位与audit位同时起作用, 重置清空 audit 摘要
+0x08|保留
+0x10|保留
+0x20|decrypt位, 提示本次发送的命令帧中第一个参数已经按照约定的对称算法加密处理过, 请按照约定解析参数
+0x40|encrypt位, 指示应答帧必须按照约定的格式加密回传第一个参数
+0x80|audit位, 指示启用 auditExclusive 和 auditReset 位
+
+## 18.7 Command Parameter Hash
+命令帧校验和 = 散列算法H(命令码||命令帧各个handle对应的密钥Name字符串||命令参数)
+
+## 18.8 Response Parameter Hash
+应答桢校验和 = 散列算法H(TPM_RC_SUCCESS||命令码||命令参数)
+
+只有当命令执行成功时才需要计算应答桢校验和, 出于版本兼容性的考虑, 要求将冗余的应答码TPM_RC_SUCCESS也包含进去, 一并计算校验和.
+
+## 18.9 命令帧举例
+## 18.10 应答桢帧举例
