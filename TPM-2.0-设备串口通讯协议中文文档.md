@@ -1,6 +1,10 @@
 # 英文原始资料来源
-本文插图截取自以下 TCG 文档:
-* TPM Rev 2.0 Part 1 Architecture: [在线浏览英文PDF文档01.38版本](https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-1-Architecture-01.38.pdf), 或[访问TCG官方网站](https://trustedcomputinggroup.org/tpm-library-specification/)查阅其他历史版本.
+本文插图截取自以下原始文档:
+
+* TPM Rev 2.0 Part 1: Architecture [在线浏览英文PDF文档01.38版本](https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-1-Architecture-01.38.pdf)
+* TPM Rev 2.0 Part 2: Structures [在线浏览英文PDF文档01.38版本](https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-2-Structures-01.38.pdf)
+
+访问 [TCG 官方网站:](https://trustedcomputinggroup.org/tpm-library-specification/), 可查阅上述文档的其他历史版本.
 
 # 第 7 章 - 第 7.1 节: 字节序定义
 TCG 定义的数据传输字节序与 RFC 4034 网络字节序相同:
@@ -113,4 +117,4 @@ TPM 设备收到命令帧后, 依据每个对象各自的读写访问授权配�
 5. size of authorization value, 2字节
 6. authorization value, 即 HMAC 字段, 实际长度由HMAC的摘要长度决定(或由password字符串长度)
 
-* 备注: 图-13所示报文结构与[软件栈](https://github.com/01org/TPM2.0-TSS/tree/master/include/sapi/tss2_tpm2_types.h)中的 TPMS_AUTH_COMMAND 结构体完全一致
+* 备注: 图-13所示报文结构与 [TPM 2.0 Part 2: Structures](https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-2-Structures-01.38.pdf) 中的 [Table 122: Definition of TPMS_AUTH_COMMAND Structure](https://github.com/01org/TPM2.0-TSS/tree/master/include/sapi/tss2_tpm2_types.h) 结构体完全一致
