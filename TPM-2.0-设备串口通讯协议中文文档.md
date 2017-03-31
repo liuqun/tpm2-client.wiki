@@ -4,7 +4,7 @@
 * TPM Rev 2.0 Part 1: Architecture [在线浏览英文PDF文档01.38版本](https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-1-Architecture-01.38.pdf)
 * TPM Rev 2.0 Part 2: Structures [在线浏览英文PDF文档01.38版本](https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-2-Structures-01.38.pdf)
 
-访问 [TCG 官方网站:](https://trustedcomputinggroup.org/tpm-library-specification/), 可查阅上述文档的其他历史版本.
+访问 [TCG 官方网站 www.trustedcomputinggroup.org](https://trustedcomputinggroup.org/tpm-library-specification/), 可查阅上述文档的其他历史版本.
 
 # 第 7 章 - 第 7.1 节: 字节序定义
 TCG 定义的数据传输字节序与 RFC 4034 网络字节序相同:
