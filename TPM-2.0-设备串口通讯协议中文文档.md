@@ -24,8 +24,8 @@ TPM 与 RFC 4034 之间唯一的区别是两者描述第 0 位数据时的观察
 > 图-10
 
 如图-10: 完整的命令帧包括以下5部分, 第2和第5部分可以为空, 第3和第4部分总是同时出现. 但各部分排列顺序不能颠倒.
-1. Header（在[第18章第1小节](#186-header)中介绍）
-2. Handles（在[第18章第2小节](#186-handles)中介绍）
+1. Header（在[第18章第2小节](#182-header)中介绍）
+2. Handles（在[第18章第3小节](#183-handles)中介绍）
 3. Authorization size: size of authorization area
 4. Authorization area（在[第18章第6小节](#186-authorization-area)中介绍）
 5. Parameters
@@ -35,8 +35,8 @@ TPM 与 RFC 4034 之间唯一的区别是两者描述第 0 位数据时的观察
 > 图-11
 
 如图-11: 完整的应答帧包括以下5部分, 第2和第4部分可以为空, 第3和第5部分两者总是同时出现或同时为空. 各部分排列顺序也不能颠倒或交换.
-1. Header（在[第18章第1小节](#186-header)中介绍）
-2. Handles（在[第18章第2小节](#186-handles)中介绍）
+1. Header（在[第18章第2小节](#182-header)中介绍）
+2. Handles（在[第18章第3小节](#183-handles)中介绍）
 3. Parameter size
 4. Parameters
 5. Authorization area（在[第18章第6小节](#186-authorization-area)中介绍）
