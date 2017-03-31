@@ -112,7 +112,22 @@ TPM 设备收到命令帧后, 依据每个对象各自的读写访问授权配�
 * 命令帧中的每个数据块的格式如下18.6.2.1小节所示;
 * 应答桢中的每个数据块的格式如下18.6.2.2小节所示;
 
-### 18.6.2.1 Command
+### 18.6.1
+数据块排列顺序:
+
+三个数据块中, 选择了密码授权、HMAC 授权或组策略授权三种授权模式之一的数据块只能排在队列的前两个位置. 密码授权可以出现一次、两次或不出现(至多出现两次, 占用队列的位置一和位置二). HMAC 授权至多出现一次或不出现. 组策略授权至多出现一次或不出现;
+不选择授权模式而仅仅用于指定 encryption/decryption/audit 选项的数据块, 应该被排在最后. 可能被排在位置三, 也可能排在位置二或位置一, 这取决于队列前面的已经有几个数据块;
+
+同一个数据块中不能同时指定哪些互斥的选项:
+
+* 一个数据块如果启用了密码授权模式, 就既不能同时再指定 encryption 和 decryption 选项, 也不能再指定 audit 选项;
+* 一个数据块如果指定了 audit 选项, 就不能启用密码授权模式或组策略授权模式, 只能启用 HMAC 授权模式
+* “启用了 HMAC 授权模式的数据块”、“启用了组策略授权模式的数据块”或“指定了 audit 选项的数据块”, 均可同时再指定 encryption 和 decryption 选项;
+* 同一个数据块中可以同时指定 encryption 和 decryption 两个选项;
+* 三个数据块中, 至多只能有一个数据块中指定 encryption 选项;
+* 三个数据块中, 至多只能有一个数据块中指定 decryption 选项;
+
+#### 18.6.2.1 Command
 ![图-13.png](http://upload-images.jianshu.io/upload_images/1458798-26f526cf8e606dd7.png)
 
 如图-13: 这是命令桢授权区域中每个授权数据块的结构, 其中各字段含义分别为:
@@ -125,7 +140,7 @@ TPM 设备收到命令帧后, 依据每个对象各自的读写访问授权配�
 
 * 备注: 图-13所示报文结构与 [TPM 2.0 Part 2: Structures](https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-2-Structures-01.38.pdf) 中的 [Table 122: Definition of TPMS_AUTH_COMMAND Structure](https://github.com/01org/TPM2.0-TSS/tree/master/include/sapi/tss2_tpm2_types.h) 结构体完全一致
 
-### 18.6.2.2 Response
+#### 18.6.2.2 Response
 ![图-14.png](http://upload-images.jianshu.io/upload_images/1458798-47ae08f9685c2752.png)
 
 如图-14: 这是应答桢授权区域的每个数据块的结构, 其中各字段含义分别为:
@@ -135,23 +150,10 @@ TPM 设备收到命令帧后, 依据每个对象各自的读写访问授权配�
 5. Size of acknowledgment, 2 字节;
 6. Acknowledgment, 确认实际长度由 HMAC 摘要长度决定. 如果授权方式改为简易的 password 授权, 字段的长度为固定值;
 
-## 18.6.3 Session Handle
-命令帧授权区域由一至三个数据块组成, 每个数据块的 session handle 字段指定要执行哪一种授权方式, 可以从以下三者中任选其一:
+### 18.6.3 Session Handle
+命令帧授权区域由一至三个数据块组成, 每个数据块的 session handle 字段指定要执行哪一种授权模式, 可以从以下三种授权模式中任选其一(也可以任何一种授权模式都不选):
 
-* TPM_RS_PW -- 执行最简单的密码授权;
-* 一个 HMAC 会话对象 -- 通过 HMAC 签名验证进行授权;
-* 一个 policy authorization 会话对象 -- 通过组策略进行授权;
+* TPM_RS_PW -- 直接通过密码进行授权;
+* 一个 HMAC 会话对象 -- 通过 HMAC 会话进行授权;
+* 一个 policy authorization 会话对象 -- 通过组策略会话进行授权;
 
-三个数据块中, 密码授权会话句柄可以重复出现(至多出现两次), 而 HMAC 对象句柄和 policy authorization 对象句柄各自至多出现一次;
-
-一个数据块如果启用了密码授权模式, 就不能同时再指定 encryption 和 decryption 选项, 也不能再启用 audit 授权模式;
-一个数据块如果启用了 audit 授权模式, 就不能同时再启用密码授权模式或 policy authorization 授权模式
-
-启用HMAC、policy authorization 或 audit 这三种授权模式之一的授权数据块, 均可同时指定 encryption 和 decryption 选项;
-
-* 同一个数据块可以被同时指定 encryption 和 decryption 两个选项;
-* 三个数据块中, 至多只能有一个数据块被指定 encryption 选项;
-* 三个数据块中, 至多只能有一个数据块被指定 decryption 选项;
-
-
-三个数据块中, 最多只有
