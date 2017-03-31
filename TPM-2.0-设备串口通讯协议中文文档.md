@@ -113,4 +113,4 @@ TPM 设备收到命令帧后, 依据每个对象各自的读写访问授权配�
 5. size of authorization value, 2字节
 6. authorization value, 即 HMAC 字段, 实际长度由HMAC的摘要长度决定(或由password字符串长度)
 
-* 备注: 对应 TSS 中的 TPMS_AUTH_COMMAND 结构体
+* 备注: 图-13所示报文结构与[软件栈](https://github.com/01org/TPM2.0-TSS/tree/master/include/sapi/tss2_tpm2_types.h)中的 TPMS_AUTH_COMMAND 结构体完全一致
