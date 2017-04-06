@@ -1,6 +1,7 @@
 # 英文原始资料来源
 本文插图截取自以下原始文档:
 
+* A Practical Guide to TPM 2.0: Using the New Trusted Platform Module in the New Age of Security, ISBN 978-1-4302-6583-2, Will Arthur & David Challener, Apress Media LLC --> [在线浏览英文PDF电子书](http://www.apress.com/9781430265832)
 * TPM Rev 2.0 Part 1: Architecture --> [在线浏览英文PDF文档01.38版本][tpm2part1architecture]
 * TPM Rev 2.0 Part 2: Structures --> [在线浏览英文PDF文档01.38版本][tpm2part2structures]
 
