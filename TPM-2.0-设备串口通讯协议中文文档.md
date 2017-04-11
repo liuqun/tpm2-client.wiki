@@ -167,7 +167,7 @@ TPM 设备收到命令帧后, 依据每个对象各自的读写访问授权配�
 HMAC 授权至多出现一次或不出现.
 组策略授权至多出现一次或不出现.
 
-### 18.6.3 Session Attributes
+### 18.6.4 Session Attributes
 该字段长度为 1 字节, 包含 6 个标记位和 2 个保留位, 对应 [TPM 2.0 Part 2: Structures][tpm2part2structures] 中定义的 __Table 32: Definition of UINT8 TPMA_SESSION Bits__
 
 掩码|用途
