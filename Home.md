@@ -10,10 +10,17 @@
 sudo apt-get update
 sudo apt-get install libsapi-dev libsapi-utils
 ```
-
 安装因特尔提供的 TPM 2.0 软件栈. 其中:
 - 软件包 libsapi-utils 包括可执行文件 `/usr/sbin/resourcemgr` 即因特尔 TPM 资源管理器
 - 软件包 libsapi-dev 包括 C 头文件和动态链接库, 将被分别安装到 `/usr/include/sapi /usr/include/tcti 和 /usr/lib/{CPU架构}-linux-gnu` 目录中去
+
+## 安装扩展的 TPM 2.0 管理工具
+运行命令:
+```
+sudo apt-get install tpm2-tools
+```
+安装因特尔提供的 TPM 2.0 客户端工具样例程序, 其中包括 `tpm2_nvlist`, `tpm2_nvdefine`, `tpm2_nvrelease` 等实用小命令.
+每个命令的具体使用说明可以查看 tpm2.0-tools 的在线文档: https://github.com/01org/tpm2.0-tools/blob/master/manual
 
 ## 安装微软 Simulator.exe 或 IBM software TPM simulator
 参照 https://github.com/01org/TPM2.0-TSS 的 README 自述文档, 安装 Windows 或 Linux 版本的模拟器
