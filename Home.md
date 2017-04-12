@@ -20,7 +20,11 @@ sudo apt-get install libsapi-dev libsapi-utils
 sudo apt-get install tpm2-tools
 ```
 安装因特尔提供的 TPM 2.0 客户端工具样例程序, 其中包括 `tpm2_nvlist`, `tpm2_nvdefine`, `tpm2_nvrelease` 等实用小命令.
-每个命令的具体使用说明可以查看 tpm2.0-tools 的在线文档: https://github.com/01org/tpm2.0-tools/blob/master/manual
+
+以下三种方式可以查看每个命令的具体使用说明, 此处以 `tpm2_nvlist` 为例:
+- 运行 `tpm2_nvlist --help`
+- 运行 `man tpm2_nvlist`
+- 查看 tpm2.0-tools 的在线文档: https://github.com/01org/tpm2.0-tools/blob/master/manual
 
 ## 安装微软 Simulator.exe 或 IBM software TPM simulator
 参照 https://github.com/01org/TPM2.0-TSS 的 README 自述文档, 安装 Windows 或 Linux 版本的模拟器
