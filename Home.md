@@ -28,3 +28,6 @@ sudo apt-get install tpm2-tools
 
 ## 安装微软 Simulator.exe 或 IBM software TPM simulator
 参照 https://github.com/01org/TPM2.0-TSS 的 README 自述文档, 安装 Windows 或 Linux 版本的模拟器
+
+
+Simulator.exe 是一个 Win32 控制台应用程序, 可以在 Windows 命令提示符下启动, 也可以鼠标直接双击运行
