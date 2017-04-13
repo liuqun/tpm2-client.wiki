@@ -31,3 +31,8 @@ sudo apt-get install tpm2-tools
 
 
 Simulator.exe 是一个 Win32 控制台应用程序, 可以在 Windows 命令提示符下启动, 也可以鼠标直接双击运行
+
+# 测试步骤
+1. 启动模拟器
+2. 启动 resourcemgr
+`sudo resourcemgr -sim -tpmhost 127.0.0.1` 或其他IP地址
